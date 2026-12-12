@@ -1,0 +1,97 @@
+﻿.\build.cmd : 'vswhere.exe' is not recognized as an internal or external command,
+At line:1 char:403
++ ... Kinetoryta; .\build.cmd run build\windows-msvc\bin\Release\kinetoryta ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ('vswhere.exe' i...ternal command,:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+operable program or batch file.
+Kinetoryta 0.1.0 benchmark — Release, MSVC 1944, x64, active SIMD avx2 (sse2 1, avx2 1, avx512f 0, neon 0), 28 hw threads
+  Curve          Evaluate (sequential cursor)       64 keys x1000          mean      8.513 us  p95      8.600  p99     10.500     117462160 items/s  alloc/call 0.00
+  Curve          Evaluate (random, binary search)   64 keys x1000          mean     18.381 us  p95     18.600  p99     23.800      54404055 items/s  alloc/call 0.00
+  Curve          Quat Slerp curve                   64 keys x1000          mean     44.389 us  p95     44.800  p99     59.900      22527851 items/s  alloc/call 0.00
+  Curve          Quat Squad curve                   64 keys x1000          mean    135.095 us  p95    140.100  p99    166.000       7402223 items/s  alloc/call 0.00
+  SIMD           Quaternion nlerp scalar            4096 quats             mean     26.230 us  p95     26.700  p99     36.600     156154334 items/s  alloc/call 0.00
+  SIMD           Float lerp scalar                  16384 floats           mean      2.189 us  p95      2.400  p99      3.900    7485157833 items/s  alloc/call 0.00
+  SIMD           Matrix multiply scalar             256 mat4               mean      5.118 us  p95      5.100  p99      8.800      50024279 items/s  alloc/call 0.00
+  SIMD           Quaternion nlerp sse2              4096 quats             mean     23.895 us  p95     24.300  p99     30.200     171417462 items/s  alloc/call 0.00
+  SIMD           Float lerp sse2                    16384 floats           mean      2.748 us  p95      2.900  p99      3.200    5961113052 items/s  alloc/call 0.00
+  SIMD           Matrix multiply sse2               256 mat4               mean      1.266 us  p95      1.300  p99      1.300     202182146 items/s  alloc/call 0.00
+  SIMD           Quaternion nlerp avx2              4096 quats             mean     21.830 us  p95     22.300  p99     27.300     187630439 items/s  alloc/call 0.00
+  SIMD           Float lerp avx2                    16384 floats           mean      2.246 us  p95      2.400  p99      4.000    7293836921 items/s  alloc/call 0.00
+  SIMD           Matrix multiply avx2               256 mat4               mean      2.213 us  p95      2.300  p99      2.600     115692619 items/s  alloc/call 0.00
+  SIMD           Quaternion slerp (math)            4096 quats             mean    127.576 us  p95    132.300  p99    181.400      32106285 items/s  alloc/call 0.00
+  Skeletal       Keyframe sampling                  32 bones               mean      1.031 us  p95      1.100  p99      1.300      31046711 items/s  alloc/call 0.00
+  Skeletal       Local-to-model (FK)                32 bones               mean      0.961 us  p95      1.000  p99      1.000      33303499 items/s  alloc/call 0.00
+  Skeletal       Skinning palette                   32 bones               mean      0.305 us  p95      0.300  p99      0.400     104998934 items/s  alloc/call 0.00
+  Skeletal       Pose blend                         32 bones               mean      0.236 us  p95      0.300  p99      0.300     135685210 items/s  alloc/call 0.00
+  Skeletal       Player update+evaluate             32 bones               mean      1.478 us  p95      1.500  p99      1.700        676446 items/s  alloc/call 0.00
+  Skeletal       Player cross-fade                  32 bones               mean      2.857 us  p95      3.400  p99      4.900        350030 items/s  alloc/call 0.37
+  Skeletal       Keyframe sampling                  64 bones               mean      1.997 us  p95      2.000  p99      2.200      32053931 items/s  alloc/call 0.00
+  Skeletal       Local-to-model (FK)                64 bones               mean      1.916 us  p95      2.000  p99      2.000      33409026 items/s  alloc/call 0.00
+  Skeletal       Skinning palette                   64 bones               mean      0.568 us  p95      0.600  p99      0.600     112708797 items/s  alloc/call 0.00
+  Skeletal       Pose blend                         64 bones               mean      0.418 us  p95      0.500  p99      0.500     153095398 items/s  alloc/call 0.00
+  Skeletal       Player update+evaluate             64 bones               mean      2.650 us  p95      2.800  p99      3.400        377339 items/s  alloc/call 0.00
+  Skeletal       Player cross-fade                  64 bones               mean      5.019 us  p95      6.100  p99      9.000        199249 items/s  alloc/call 0.43
+  Skeletal       Keyframe sampling                  128 bones              mean      4.010 us  p95      4.100  p99      4.500      31918488 items/s  alloc/call 0.00
+  Skeletal       Local-to-model (FK)                128 bones              mean      3.829 us  p95      3.900  p99      4.000      33431408 items/s  alloc/call 0.00
+  Skeletal       Skinning palette                   128 bones              mean      1.122 us  p95      1.100  p99      1.200     114050485 items/s  alloc/call 0.00
+  Skeletal       Pose blend                         128 bones              mean      0.803 us  p95      0.800  p99      1.400     159362550 items/s  alloc/call 0.00
+  Skeletal       Player update+evaluate             128 bones              mean      4.767 us  p95      5.000  p99      6.500        209777 items/s  alloc/call 0.00
+  Skeletal       Player cross-fade                  128 bones              mean      9.239 us  p95     12.000  p99     18.200        108233 items/s  alloc/call 0.47
+  Skeletal       Keyframe sampling                  256 bones              mean      8.160 us  p95      8.800  p99     12.100      31372395 items/s  alloc/call 0.00
+  Skeletal       Local-to-model (FK)                256 bones              mean      7.729 us  p95      7.700  p99     12.400      33120551 items/s  alloc/call 0.00
+  Skeletal       Skinning palette                   256 bones              mean      2.196 us  p95      2.300  p99      2.400     116553566 items/s  alloc/call 0.00
+  Skeletal       Pose blend                         256 bones              mean      1.595 us  p95      1.600  p99      2.900     160550890 items/s  alloc/call 0.00
+  Skeletal       Player update+evaluate             256 bones              mean      9.236 us  p95     10.200  p99     15.400        108272 items/s  alloc/call 0.00
+  Skeletal       Player cross-fade                  256 bones              mean     18.225 us  p95     26.100  p99     38.500         54868 items/s  alloc/call 0.53
+  Graph          Graph update+evaluate              32 bones, 7 nodes      mean      6.924 us  p95      7.200  p99     12.600        144418 items/s  alloc/call 0.00
+  Graph          Graph update+evaluate              64 bones, 7 nodes      mean     11.919 us  p95     12.500  p99     17.100         83902 items/s  alloc/call 0.00
+  Graph          Graph update+evaluate              128 bones, 7 nodes     mean     21.804 us  p95     24.200  p99     32.200         45863 items/s  alloc/call 0.00
+  Kinematics     Two-bone IK                        arm                    mean      0.974 us  p95      1.000  p99      1.000       1026736 items/s  alloc/call 0.00
+  Kinematics     CCD IK                             12-bone chain, 16 it   mean     70.518 us  p95     73.800  p99    127.700         14181 items/s  alloc/call 0.00
+  Kinematics     FABRIK IK                          12-bone chain, 16 it   mean      9.258 us  p95      9.300  p99      9.700        108016 items/s  alloc/call 0.00
+  Kinematics     Jacobian DLS IK                    12-bone chain, 16 it   mean     44.041 us  p95     44.400  p99     54.900         22706 items/s  alloc/call 0.00
+  Kinematics     Forward kinematics chain           12 bones               mean      0.460 us  p95      0.500  p99      0.500      26099723 items/s  alloc/call 0.00
+  Skinning       LBS scalar                         50000 verts, 4 inf     mean    995.268 us  p95   1048.100  p99   1128.200      50237731 items/s  alloc/call 0.00
+  Skinning       LBS sse2                           50000 verts, 4 inf     mean    546.558 us  p95    579.900  p99    646.700      91481612 items/s  alloc/call 0.00
+  Skinning       LBS avx2                           50000 verts, 4 inf     mean    556.765 us  p95    605.400  p99    768.900      89804536 items/s  alloc/call 0.00
+  Skinning       DQS scalar                         50000 verts, 4 inf     mean   4135.536 us  p95   4335.300  p99   4552.700      12090332 items/s  alloc/call 0.00
+  Skinning       LBS parallel                       50000 verts, 4 inf, 28 slots mean     99.230 us  p95    126.700  p99    146.300     503879808 items/s  alloc/call 0.00 cpu 7.86
+  Compression    Compress                           64 bones, 2 s @30Hz    mean  21100.647 us  p95  21369.500  p99  21431.000            47 items/s  alloc/call 206709.00
+  Compression    Decompress (full clip)             64 bones               mean    405.175 us  p95    459.000  p99    523.700          2468 items/s  alloc/call 3074.00
+  Compression    Sample compressed (sequential)     64 bones               mean      5.787 us  p95      5.800  p99      6.300      11058497 items/s  alloc/call 0.00
+  Compression    Sample compressed (random access)  64 bones               mean      6.092 us  p95      6.200  p99      6.400      10505719 items/s  alloc/call 0.00
+  Compression    Sample uncompressed (sequential)   64 bones               mean      2.045 us  p95      2.200  p99      2.600      31295231 items/s  alloc/call 0.00
+  Compression    Memory                             64 bones               clip keys 79056 B, compressed runtime 41172 B
+  Compression    Compress                           128 bones, 2 s @30Hz   mean  42209.787 us  p95  42736.100  p99  45175.900            24 items/s  alloc/call 412518.00
+  Compression    Decompress (full clip)             128 bones              mean    807.186 us  p95    977.100  p99   1078.600          1239 items/s  alloc/call 6083.00
+  Compression    Sample compressed (sequential)     128 bones              mean     11.750 us  p95     11.900  p99     13.000      10893557 items/s  alloc/call 0.00
+  Compression    Sample compressed (random access)  128 bones              mean     12.484 us  p95     12.600  p99     17.100      10252787 items/s  alloc/call 0.00
+  Compression    Sample uncompressed (sequential)   128 bones              mean      4.129 us  p95      4.400  p99      7.400      30997577 items/s  alloc/call 0.00
+  Compression    Memory                             128 bones              clip keys 157136 B, compressed runtime 81811 B
+  Event          Event dispatch                     200 events/2 s, 1 frame mean      0.433 us  p95      0.600  p99      0.700       2308030 items/s  alloc/call 0.00
+  Tween          Tween update (manager)             100 tweens             mean      5.773 us  p95      6.600  p99     10.100      17320861 items/s  alloc/call 0.00
+  Tween          Tween update (manager)             1000 tweens            mean     56.925 us  p95     66.500  p99     95.000      17567074 items/s  alloc/call 0.00
+  Tween          Tween update (manager)             10000 tweens           mean    591.400 us  p95    744.900  p99    958.000      16909029 items/s  alloc/call 0.00
+  Tween          Tween update (manager)             100000 tweens          mean  13524.474 us  p95  16447.600  p99  17106.100       7394003 items/s  alloc/call 0.00
+  Tween          Tween update (Vec4 color)          100 tweens             mean      4.572 us  p95      4.800  p99      4.900      21872577 items/s  alloc/call 0.00
+  Tween          Tween update (Vec4 color)          1000 tweens            mean     45.817 us  p95     49.500  p99     66.100      21826155 items/s  alloc/call 0.00
+  Tween          Tween update (Vec4 color)          10000 tweens           mean    459.404 us  p95    525.200  p99    641.100      21767313 items/s  alloc/call 0.00
+  Tween          Tween update (Vec4 color)          100000 tweens          mean   6711.627 us  p95   8037.100  p99   8668.200      14899518 items/s  alloc/call 0.00
+  Timeline       Timeline advance+evaluate          70 tracks, 100 events  mean      2.351 us  p95      2.500  p99      3.500      29777350 items/s  alloc/call 0.00
+  Crowd          Serial update+pose+palette         1 chars, 64 bones      mean      5.075 us  p95      5.300  p99      5.900        197037 items/s  alloc/call 0.00
+  Crowd          Serial update+pose+palette         10 chars, 64 bones     mean     51.047 us  p95     53.900  p99     86.800        195900 items/s  alloc/call 0.01
+  Crowd          Serial update+pose+palette         100 chars, 64 bones    mean    517.594 us  p95    572.400  p99    711.300        193202 items/s  alloc/call 0.00
+  Crowd          Serial update+pose+palette         1000 chars, 64 bones   mean   5788.762 us  p95   6553.800  p99   6822.600        172749 items/s  alloc/call 0.00
+  Crowd          Serial update+pose+palette         10000 chars, 64 bones  mean  60574.833 us  p95  61654.700  p99  62232.200        165085 items/s  alloc/call 0.00
+  Crowd          Parallel update+pose+palette       10000 chars, 1 thr     mean  60391.960 us  p95  61675.400  p99  62316.500        165585 items/s  alloc/call 0.00 cpu 1.00
+  Crowd          Parallel update+pose+palette       10000 chars, 2 thr     mean  33911.160 us  p95  36708.600  p99  36990.500        294888 items/s  alloc/call 0.00 cpu 1.96
+  Crowd          Parallel update+pose+palette       10000 chars, 4 thr     mean  20130.187 us  p95  22538.800  p99  22866.600        496766 items/s  alloc/call 0.00 cpu 3.88
+  Crowd          Parallel update+pose+palette       10000 chars, 8 thr     mean  16828.642 us  p95  18996.900  p99  20655.500        594225 items/s  alloc/call 0.00 cpu 6.84
+  Crowd          Parallel update+pose+palette       10000 chars, 16 thr    mean  17237.628 us  p95  19834.700  p99  21010.600        580126 items/s  alloc/call 0.00 cpu 8.00
+  Crowd          Parallel update+pose+palette       10000 chars, 28 thr    mean  18437.871 us  p95  23081.000  p99  24321.800        542362 items/s  alloc/call 0.00 cpu 9.32
+  Crowd          Serial with LOD intervals          10000 chars, 4 levels  mean  27117.660 us  p95  28352.300  p99  29184.900        368763 items/s  alloc/call 0.00
+  Memory         Allocation                         player 64 bones        setup 21 allocs / 10672 B; steady-state allocs over 6000 frames: 0; player 4664 B, pose 2560 B (trs), clip keys 79056 B (shared)
+peak working set 205.9 MiB
+wrote build\bench-windows-x64-release-2.json

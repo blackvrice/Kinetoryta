@@ -1,0 +1,45 @@
+# Kinetoryta 패키지 설정.
+#   find_package(Kinetoryta 0.1 CONFIG REQUIRED)                          # 모든 모듈
+#   find_package(Kinetoryta 0.1 CONFIG REQUIRED COMPONENTS Tween Skeletal) # 모듈이 들어 있는지 확인
+#   target_link_libraries(app PRIVATE Kinetoryta::Kinetoryta)             # 또는 Kinetoryta::<Module>, Kinetoryta::FFI
+#
+# Axiontela: C++ 모듈의 공개 헤더가 Axiontela (Base · Math) 를 쓰므로 C++ 소비자도 Axiontela 를 찾아야 한다.
+#   순서: 이미 찾은 Axiontela → 패키지에 함께 들어 있는 사본 (<prefix>/deps/Axiontela) → CMAKE_PREFIX_PATH · Axiontela_DIR.
+#   C ABI 만 쓰면 (Kinetoryta::FFI, 공유 라이브러리) Axiontela 가 필요 없다 — KINETORYTA_C_ONLY=ON 으로 찾기를 건너뛴다.
+@PACKAGE_INIT@
+
+set(Kinetoryta_MODULES "@KINETORYTA_PACKAGE_MODULES@")
+set(Kinetoryta_SHARED_CXX @KINETORYTA_BUILD_SHARED_CXX@)
+set(Kinetoryta_AXIONTELA_VERSION "@KINETORYTA_AXIONTELA_VERSION@")
+set(Kinetoryta_SIMD_PATHS "@KINETORYTA_SIMD_PATHS@")
+set(Kinetoryta_GIT_COMMIT "@KINETORYTA_GIT_COMMIT@")
+set(Kinetoryta_MSVC_STATIC_RUNTIME "@KINETORYTA_MSVC_STATIC_RUNTIME@")
+
+include(CMakeFindDependencyMacro)
+if(NOT KINETORYTA_C_ONLY)
+    find_dependency(Threads)
+    if(NOT TARGET Axiontela::Base)
+        set(_kin_bundled "${PACKAGE_PREFIX_DIR}/deps/Axiontela/lib/cmake/Axiontela")
+        if(EXISTS "${_kin_bundled}/AxiontelaConfig.cmake" AND NOT Axiontela_DIR)
+            set(Axiontela_DIR "${_kin_bundled}")
+        endif()
+        find_dependency(Axiontela ${Kinetoryta_AXIONTELA_VERSION} EXACT CONFIG COMPONENTS Base Math Task)
+        unset(_kin_bundled)
+    endif()
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/KinetorytaTargets.cmake")
+
+foreach(_kin_component IN LISTS Kinetoryta_FIND_COMPONENTS)
+    if(_kin_component IN_LIST Kinetoryta_MODULES)
+        set(Kinetoryta_${_kin_component}_FOUND TRUE)
+    else()
+        set(Kinetoryta_${_kin_component}_FOUND FALSE)
+        if(Kinetoryta_FIND_REQUIRED_${_kin_component})
+            set(Kinetoryta_NOT_FOUND_MESSAGE "Kinetoryta module '${_kin_component}' is not in this package (modules: ${Kinetoryta_MODULES})")
+        endif()
+    endif()
+endforeach()
+unset(_kin_component)
+
+check_required_components(Kinetoryta)

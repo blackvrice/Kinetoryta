@@ -1,0 +1,25 @@
+# Kinetoryta 벤치마크 — 외부 라이브러리 없음. Release 로 돌린다:
+#   build.cmd --build --preset windows-msvc-release --target kinetoryta_bench
+#   build\windows-msvc\bin\Release\kinetoryta_bench.exe --json bench.json
+set(_needed Skeletal Kinematics Graph Compression Timeline Tween)
+foreach(m IN LISTS _needed)
+    if(NOT TARGET Kinetoryta${m})
+        message(STATUS "Kinetoryta benchmarks: skipped (module ${m} disabled)")
+        return()
+    endif()
+endforeach()
+
+add_executable(kinetoryta_bench bench_main.cpp)
+target_include_directories(kinetoryta_bench PRIVATE ${PROJECT_SOURCE_DIR}/tests)
+foreach(m IN LISTS _needed)
+    target_link_libraries(kinetoryta_bench PRIVATE Kinetoryta::${m})
+endforeach()
+target_link_libraries(kinetoryta_bench PRIVATE kinetoryta_warnings)
+if(WIN32)
+    target_link_libraries(kinetoryta_bench PRIVATE psapi)
+endif()
+if(KINETORYTA_BUILD_TESTS)
+    # 연기 시험: 아주 짧게 돌려 깨지지 않는지만 본다 (수치는 보지 않는다)
+    add_test(NAME BenchmarkSmoke COMMAND kinetoryta_bench --quick --min-time 0.002)
+    set_tests_properties(BenchmarkSmoke PROPERTIES LABELS "smoke")
+endif()
