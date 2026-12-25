@@ -5,3 +5,5 @@
 *.user
 CMakeUserPresets.json
 __pycache__/
+
+dist/

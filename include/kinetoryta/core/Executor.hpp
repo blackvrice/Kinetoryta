@@ -20,6 +20,10 @@
 #include <kinetoryta/core/FunctionRef.hpp>
 #include <kinetoryta/core/Types.hpp>
 
+namespace axiontela::inline AXIONTELA_ABI_NAMESPACE {
+class JobSystem;
+} // namespace axiontela
+
 namespace kinetoryta::inline KINETORYTA_ABI_NAMESPACE {
 
 class Executor {
@@ -55,6 +59,8 @@ public:
 class JobSystemExecutor final : public Executor {
 public:
     explicit JobSystemExecutor(u32 workers);
+    // 비소유 외부 Axiontela JobSystem 주입 (nullptr 이면 호출 스레드 인라인 실행)
+    explicit JobSystemExecutor(axiontela::JobSystem* externalJobs);
     ~JobSystemExecutor() override;
     JobSystemExecutor(const JobSystemExecutor&) = delete;
     JobSystemExecutor& operator=(const JobSystemExecutor&) = delete;

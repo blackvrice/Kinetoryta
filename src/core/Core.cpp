@@ -65,18 +65,25 @@ void SerialExecutor::parallelFor(usize count, usize /*grain*/, RangeFn fn) {
 }
 
 struct JobSystemExecutor::Impl {
-    explicit Impl(u32 workers) : jobs(std::min(workers, axiontela::JobSystem::kMaxWorkers)) {}
-    axiontela::JobSystem jobs;
+    explicit Impl(u32 workers)
+        : ownedJobs(std::make_unique<axiontela::JobSystem>(std::min(workers, axiontela::JobSystem::kMaxWorkers))),
+          jobs(ownedJobs.get()) {}
+    explicit Impl(axiontela::JobSystem* externalJobs)
+        : ownedJobs(externalJobs ? nullptr : std::make_unique<axiontela::JobSystem>(0u)),
+          jobs(externalJobs ? externalJobs : ownedJobs.get()) {}
+    std::unique_ptr<axiontela::JobSystem> ownedJobs;
+    axiontela::JobSystem* jobs = nullptr;
 };
 
 JobSystemExecutor::JobSystemExecutor(u32 workers) : m_impl(std::make_unique<Impl>(workers)) {}
+JobSystemExecutor::JobSystemExecutor(axiontela::JobSystem* externalJobs) : m_impl(std::make_unique<Impl>(externalJobs)) {}
 JobSystemExecutor::~JobSystemExecutor() = default;
 
 u32 JobSystemExecutor::workerCount() const noexcept {
-    return m_impl->jobs.workerCount();
+    return m_impl->jobs->workerCount();
 }
 u32 JobSystemExecutor::slotCount() const noexcept {
-    return m_impl->jobs.workerCount() + 1;
+    return m_impl->jobs->workerCount() + 1;
 }
 
 u32 JobSystemExecutor::defaultWorkerCount() noexcept {
@@ -98,7 +105,7 @@ void JobSystemExecutor::parallelFor(usize count, usize grain, RangeFn fn) {
     for (u32 c = 1; c < split.chunks; ++c) {
         const usize begin = c * split.chunkSize;
         const usize end = std::min(count, begin + split.chunkSize);
-        m_impl->jobs.submit(group, [fn, begin, end, c] { fn(begin, end, c); });
+        m_impl->jobs->submit(group, [fn, begin, end, c] { fn(begin, end, c); });
     }
     fn(0, std::min(count, split.chunkSize), 0);
     group.wait();
