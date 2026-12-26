@@ -311,11 +311,11 @@ void benchCurves() {
     }
     for (auto [label, curve] : {std::pair{"Quat Slerp curve", &q}, std::pair{"Quat Squad curve", &sq}}) {
         if (selected(g, label)) {
-            measure(g, label, "64 keys x1000", 1000, [&, curve = curve] {
+            measure(g, label, "64 keys x1000", 1000, [&, boundCurve = curve] {
                 CurveCursor cur;
                 Quat acc{};
                 for (f32 t : times) {
-                    acc = acc * curve->evaluate(t, cur);
+                    acc = acc * boundCurve->evaluate(t, cur);
                 }
                 doNotOptimize(acc);
             });
@@ -507,9 +507,9 @@ void benchIk() {
         u32 iters = 0;
         u32 calls = 0;
         // 주의: `measure(...).note = 식` 은 C++17 에서 오른쪽이 먼저 평가된다 — 측정 뒤에 따로 쓴다
-        Row& row = measure(g, label, "12-bone chain, 16 it", 1, [&, algo = algo] {
+        Row& row = measure(g, label, "12-bone chain, 16 it", 1, [&, algorithm = algo] {
             cp.setRest(*chain);
-            const IkResult r = solveIk(algo, *chain, cp, c, {4.f, 6.f, 2.f}, st);
+            const IkResult r = solveIk(algorithm, *chain, cp, c, {4.f, 6.f, 2.f}, st);
             iters += r.iterations;
             ++calls;
         });

@@ -48,6 +48,10 @@ kinetoryta_add_example(gui_animation 20_gui_animation.cpp MODULES Tween)
 if(TARGET KinetorytaFFI)
     enable_language(C)
     kinetoryta_add_example(c_abi 21_c_abi.c MODULES FFI)
+    if(TARGET kinetoryta_example_c_abi AND (KINETORYTA_ENABLE_SANITIZERS OR KINETORYTA_ENABLE_TSAN) AND NOT MSVC)
+        # 새니타이저 런타임의 C++ 부분 (UBSan vptr · typeinfo) 이 필요하다 — C++ 드라이버로 링크
+        set_target_properties(kinetoryta_example_c_abi PROPERTIES LINKER_LANGUAGE CXX)
+    endif()
 endif()
 # 22. Binary Package Consumer — 설치된 패키지만 쓰는 독립 프로젝트 (examples/22_package_consumer).
 #     이 빌드에 포함하지 않는다: cmake -P tools/test_consumer.cmake 가 설치 → 별도 configure · build · 실행한다.
