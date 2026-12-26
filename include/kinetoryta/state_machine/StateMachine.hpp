@@ -131,10 +131,10 @@ struct StateDef {
     u32 motion = kInvalidIndex; // 응용 · 그래프가 정한 동작 번호 (그래프: StateMachine 노드 입력 핀)
     f32 duration = 1.f;         // 정규화 시간 계산용 동작 길이 (그래프는 입력 노드 길이로 덮는다)
     f32 speed = 1.f;
-    std::string speedParameter; // 비어 있지 않으면 speed × 이 매개변수
+    std::string speedParameter{}; // 비어 있지 않으면 speed × 이 매개변수
     bool loop = true;
     u32 subMachine = kInvalidIndex; // StateMachineDef::subMachines 번호 (하위 상태 머신 상태)
-    std::string tag;                // 응용 정의 (예: "Locomotion")
+    std::string tag{};                // 응용 정의 (예: "Locomotion")
 };
 
 struct StateMachineDef {

@@ -549,8 +549,8 @@ kinetoryta_result kinetoryta_pose_skinning_matrices(const kinetoryta_pose* p, co
         k::computeModelMatrices(*s->skeleton, p->pose, model);
         k::computeSkinningPalette(*s->skeleton, model, palette);
         for (k::u32 i = 0; i < n; ++i) {
-            for (int c = 0; c < 4; ++c) {
-                const k::Vec4& col = palette[i].columns[static_cast<usize>(c)];
+            for (k::u32 c = 0; c < 4; ++c) {
+                const k::Vec4& col = palette[i].columns[c];
                 out[i * 16 + c * 4 + 0] = col.x;
                 out[i * 16 + c * 4 + 1] = col.y;
                 out[i * 16 + c * 4 + 2] = col.z;

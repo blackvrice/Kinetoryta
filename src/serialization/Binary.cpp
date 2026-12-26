@@ -94,12 +94,12 @@ void ByteWriter::align(usize a) {
     }
 }
 void ByteWriter::patchU32(usize at, u32 v) {
-    for (int i = 0; i < 4; ++i) {
+    for (u32 i = 0; i < 4; ++i) {
         m_buf[at + i] = static_cast<u8>(v >> (8 * i));
     }
 }
 void ByteWriter::patchU64(usize at, u64 v) {
-    for (int i = 0; i < 8; ++i) {
+    for (u32 i = 0; i < 8; ++i) {
         m_buf[at + i] = static_cast<u8>(v >> (8 * i));
     }
 }
@@ -129,7 +129,7 @@ u32 ByteReader::u32v() noexcept {
         return 0;
     }
     u32 v = 0;
-    for (int i = 0; i < 4; ++i) {
+    for (u32 i = 0; i < 4; ++i) {
         v |= static_cast<u32>(m_data[m_pos + i]) << (8 * i);
     }
     m_pos += 4;
@@ -140,7 +140,7 @@ u64 ByteReader::u64v() noexcept {
         return 0;
     }
     u64 v = 0;
-    for (int i = 0; i < 8; ++i) {
+    for (u32 i = 0; i < 8; ++i) {
         v |= static_cast<u64>(m_data[m_pos + i]) << (8 * i);
     }
     m_pos += 8;

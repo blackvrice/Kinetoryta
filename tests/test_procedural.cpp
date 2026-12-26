@@ -87,7 +87,7 @@ TEST_CASE("Procedural: secondary motion lags then settles; preserves bone length
     CHECK(approxEqual(endEffector(*s, q, chain).translation, endEffector(*s, p, chain).translation, 1e-2f));
     std::vector<Transform> m(4);
     chainModelTransforms(*s, q, chain, m);
-    for (int i = 1; i < 4; ++i) {
+    for (usize i = 1; i < 4; ++i) {
         CHECK(length(m[i].translation - m[i - 1].translation) == doctest::Approx(1.f).epsilon(1e-4));
     }
     SecondaryMotion bad;

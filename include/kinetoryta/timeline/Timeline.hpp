@@ -68,7 +68,7 @@ struct TimelineSegment {
     f32 blendIn = 0.f;     // 페이드 인 (초)
     f32 blendOut = 0.f;
     u64 refId = 0;         // 응용이 정한 클립 · 자산 번호 (Nested 면 children 번호)
-    std::string label;
+    std::string label{};
 };
 
 struct TimelineTrackDef {

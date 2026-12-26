@@ -54,6 +54,11 @@ namespace {
 std::atomic<u64> g_allocs{0};
 std::atomic<u64> g_allocBytes{0};
 } // namespace
+#if defined(__GNUC__) && !defined(__clang__)
+// 교체한 new/delete 가 malloc/free 짝인데, GCC 는 한쪽만 인라인하면 짝이 다르다고 본다 (오탐)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmismatched-new-delete"
+#endif
 void* operator new(std::size_t n) {
     g_allocs.fetch_add(1, std::memory_order_relaxed);
     g_allocBytes.fetch_add(n, std::memory_order_relaxed);
@@ -77,6 +82,9 @@ void operator delete(void* p, std::size_t) noexcept {
 void operator delete[](void* p, std::size_t) noexcept {
     std::free(p);
 }
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
 namespace {
 
@@ -349,8 +357,8 @@ void benchKernels() {
         measure(g, "Quaternion slerp (math)", "4096 quats", n, [&] {
             for (usize i = 0; i < n; ++i) {
                 Quat qa, qb;
-                std::memcpy(&qa, &a[i * 4], 16);
-                std::memcpy(&qb, &b[i * 4], 16);
+                std::memcpy(static_cast<void*>(&qa), &a[i * 4], 16);
+                std::memcpy(static_cast<void*>(&qb), &b[i * 4], 16);
                 const Quat r = slerp(qa, qb, 0.3f);
                 std::memcpy(&out[i * 4], &r, 16);
             }
@@ -524,8 +532,8 @@ void benchSkinning() {
     for (usize i = 0; i < nv; ++i) {
         pos[i] = {static_cast<f32>(i % 100) * 0.01f, static_cast<f32>(i / 100) * 0.01f, 0.1f};
         nrm[i] = {0, 0, 1};
-        for (int k = 0; k < 4; ++k) {
-            inf.joints[i * 4 + k] = static_cast<u16>((i * 7 + static_cast<usize>(k) * 13) % 64);
+        for (usize k = 0; k < 4; ++k) {
+            inf.joints[i * 4 + k] = static_cast<u16>((i * 7 + k * 13) % 64);
         }
         inf.weights[i * 4 + 0] = 0.5f;
         inf.weights[i * 4 + 1] = 0.25f;

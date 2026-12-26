@@ -24,7 +24,7 @@ int main(int argc, char** argv) {
         const Ease e(shown[i]);
         for (int k = 0; k <= 100; ++k) {
             const f32 t = static_cast<f32>(k) / 100.f;
-            svg << ox + 20 + t * 150 << ',' << oy + 170 - e(t) * 120 << ' ';
+            svg << static_cast<f32>(ox + 20) + t * 150 << ',' << static_cast<f32>(oy + 170) - e(t) * 120 << ' ';
         }
         svg << "'/>\n";
     }

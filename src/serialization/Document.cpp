@@ -259,7 +259,8 @@ Result<std::shared_ptr<const AnimationClip>> readClip(ByteReader& r) {
         }
         b.addFloatTrack(std::move(f));
     }
-    for (const AnimationEvent& e : readEvents(r).events()) {
+    const EventTrack events = readEvents(r); // 임시 객체의 events() 를 바로 순회하면 순회 전에 해제된다
+    for (const AnimationEvent& e : events.events()) {
         b.addEvent(e);
     }
     const u64 nm = r.count(5);

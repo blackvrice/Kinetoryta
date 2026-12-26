@@ -54,7 +54,7 @@ struct IkSettings {
     u32 maxIterations = 16;
     f32 tolerance = 1e-3f;   // 끝점 거리 (미터)
     f32 weight = 1.f;
-    std::span<const JointLimit> limits; // 사슬 순서. 비어 있으면 제한 없음
+    std::span<const JointLimit> limits{}; // 사슬 순서. 비어 있으면 제한 없음
     const PositionLimit* targetLimit = nullptr; // 목표 위치 제한 (작업 공간)
     f32 damping = 0.1f;      // Jacobian DLS λ
 };
@@ -103,7 +103,7 @@ struct IkTask {
     IkAlgorithm algorithm = IkAlgorithm::Fabrik;
     f32 weight = 1.f;
     i32 priority = 0; // 큰 것이 나중 (이긴다)
-    std::span<const JointLimit> limits;
+    std::span<const JointLimit> limits{};
 };
 struct MultiChainResult {
     u32 rounds = 0;

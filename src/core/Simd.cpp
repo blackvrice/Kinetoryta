@@ -162,6 +162,7 @@ const SimdKernels& simdKernels(SimdPath path) noexcept {
         return detail::scalarKernels();
     }
     switch (path) {
+    case SimdPath::Scalar: return detail::scalarKernels(); // 커널이 없는 빌드에서도 case 가 하나는 있게 (MSVC C4065)
 #if defined(KINETORYTA_HAS_SSE2_KERNELS)
     case SimdPath::Sse2: return detail::sse2Kernels();
 #endif

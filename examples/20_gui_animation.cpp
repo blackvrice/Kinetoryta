@@ -12,7 +12,7 @@ using namespace kinetoryta;
 
 struct Button {
     TargetId id;
-    LifetimeOwner life;
+    LifetimeOwner life{};
     f32 opacity = 1.f;
     Color background{0.2f, 0.2f, 0.2f, 1.f};
     Vec2 position{};
