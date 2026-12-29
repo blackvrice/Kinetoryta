@@ -31,7 +31,7 @@ function(kinetoryta_add_test name)
 endfunction()
 
 kinetoryta_add_test(Core MODULES Core SOURCES test_math.cpp test_curve.cpp test_time_events.cpp test_simd.cpp)
-kinetoryta_add_test(Tween MODULES Tween SOURCES test_tween.cpp)
+kinetoryta_add_test(Tween MODULES Tween SOURCES test_tween.cpp test_v0_2.cpp)
 kinetoryta_add_test(Skeletal MODULES Skeletal SOURCES test_skeleton.cpp test_player.cpp test_blend.cpp
                     test_skinning.cpp test_retarget.cpp)
 kinetoryta_add_test(Timeline MODULES Timeline SOURCES test_timeline.cpp)
